@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter
+.ipynb_checkpoints
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Env / venv
+venv/
+env/
+.env
+.venv
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Env / venv
+venv/
+env/
+.env
+.venv
+
+# Logs / results (commit only source, not every run)
+*.log
+experiments/results/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
