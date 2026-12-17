@@ -116,7 +116,7 @@ python experiments/e11_distribution_robustness.py
 
 ## 联系
 
-项目主页：https://github.com/hongyufan7817-gif/agriwing
+项目主页：https://github.com/hongyufan7817-gif/system-engineering-thesis
 
 ---
 
