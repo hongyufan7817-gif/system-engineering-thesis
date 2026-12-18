@@ -36,6 +36,7 @@ PARAMS = {
     "n_scenarios": 30, "seed": 7, "time_limit": 120,
     "fleet_integer": False,     # 机队是否整数；默认连续（容量份额可调）
     "demand_scale": 1.0,        # 需求规模缩放 λ（敏感性用）
+    "mean_preserve": False,     # 情景是否做均值守恒归一化（默认否，保持原口径）
     "c_fix_life": 10, "c_fix_annualized": True,
 }
 
@@ -65,14 +66,22 @@ def load_base(params=None):
     return p, weeks, cap, D_mean.to_dict(), n_depots, layout
 
 
-def make_scenarios(D_mean, weeks, sigma, n_scenarios, seed):
-    """需求情景：D_{t,s} = D_mean_t * (1 + sigma*eps)，eps~N(0,1)。sigma 即不确定性大小。"""
+def make_scenarios(D_mean, weeks, sigma, n_scenarios, seed, mean_preserve=False):
+    """需求情景：D_{t,s} = D_mean_t * (1 + sigma*eps)，eps~N(0,1)。sigma 即不确定性大小。
+
+    mean_preserve=True 时，对截断后的情景按周重新归一化，使每周跨情景均值精确等于基准
+    D_mean_t（消除大 sigma 下"截断负尾导致的均值下偏"），满足"均值与基准保持一致"的口径。
+    """
     rng = np.random.default_rng(seed)
     eps = rng.normal(0.0, 1.0, size=(n_scenarios, len(weeks)))
     D = np.zeros((n_scenarios, len(weeks)))
     base = np.array([D_mean[t] for t in weeks])
     for s in range(n_scenarios):
         D[s] = np.clip(base * (1.0 + sigma * eps[s]), 0.0, None)
+    if mean_preserve:
+        col_mean = D.mean(axis=0)
+        scale = np.where(col_mean > 1e-9, base / col_mean, 1.0)
+        D = D * scale[None, :]
     return D
 
 
@@ -81,7 +90,8 @@ def solve(params=None, sigma=None, scenarios=None):
     if sigma is None:
         sigma = p["sigma"]
     if scenarios is None:
-        D = make_scenarios(D_mean, weeks, sigma, p["n_scenarios"], p["seed"])
+        D = make_scenarios(D_mean, weeks, sigma, p["n_scenarios"], p["seed"],
+                           mean_preserve=p.get("mean_preserve", False))
     else:
         D = scenarios
     S, T = D.shape

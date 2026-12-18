@@ -44,7 +44,7 @@
 | `data/processed/uncertainty/no_ai_box.csv` | 合成 | 无 AI 基准盒式不确定集（历史 min-max） |
 | `data/processed/lease_rates.csv` | 真实（可核实） | 6 条融资租赁年利率样本（中位≈5.6%） |
 | `data/processed/scale_anchor.csv` | 真实锚定 | 服务区尺度标定（化肥强度×覆盖面积） |
-| `data/processed/temperature_weekly.csv` | 真实 | 东北三站 2022-2025 逐周气温 |
+| `data/processed/temperature_weekly.csv` | 真实 | 东北三站 2022-2025 逐周气温；长春用 NOAA GSOD 541610（龙嘉）主源（原始样例见 `data/raw_samples/gsod_changchun/`），缺测由 GHCN 补齐，详见 `CHANGELOG.md` |
 
 > 真实数据来源详见各文件头部注释与 `calibration_参数核验表.csv`（随主项目提供）。
 
